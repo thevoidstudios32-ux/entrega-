@@ -17,14 +17,17 @@ import {
 
 const STORAGE_KEY = 'entregai.preview.role'
 const listeners = new Set<(userId: string | null, event: string) => void>()
+/** Fallback em memória quando o navegador bloqueia o armazenamento. */
+let memoryRole: MembershipRole | null = null
 
 function readRole(): MembershipRole | null {
   try {
     const v = sessionStorage.getItem(STORAGE_KEY)
-    return v === 'ADMIN' || v === 'RECEPTIONIST' || v === 'RESIDENT' ? v : null
+    if (v === 'ADMIN' || v === 'RECEPTIONIST' || v === 'RESIDENT') return v
   } catch {
-    return null
+    /* armazenamento indisponível */
   }
+  return memoryRole
 }
 
 function notify() {
@@ -34,6 +37,7 @@ function notify() {
 
 /** Entra na prévia com um papel (somente leitura, dados fictícios). */
 export function enterPreview(role: MembershipRole): void {
+  memoryRole = role
   try {
     sessionStorage.setItem(STORAGE_KEY, role)
   } catch {
@@ -62,6 +66,7 @@ export const previewApi: EntregaiApi = {
   },
   signIn: denied,
   async signOut() {
+    memoryRole = null
     try {
       sessionStorage.removeItem(STORAGE_KEY)
     } catch {

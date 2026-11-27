@@ -1,5 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, createMemoryRouter, type RouteObject } from 'react-router'
 import { AdminLayout, ReceptionLayout, ResidentLayout } from '@/components/layout/area-layouts'
 import { HomeRedirect, RequireArea, RequireAuth } from './guards'
 import { FullSuspense, InnerSuspense } from './suspense'
@@ -43,7 +43,7 @@ const AuthorizationsPage = page(() => import('@/pages/resident/authorizations-pa
 const ResidentHistoryPage = page(() => import('@/pages/resident/resident-history-page'), d)
 const NotificationsPage = page(() => import('@/pages/resident/notifications-page'), d)
 
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     element: <FullSuspense />,
     children: [
@@ -132,4 +132,11 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-])
+]
+
+/**
+ * VITE_MEMORY_ROUTER=true: navegação em memória (prévia publicada como página
+ * estática, onde a URL do navegador não pode ser usada para rotas).
+ */
+export const router =
+  import.meta.env.VITE_MEMORY_ROUTER === 'true' ? createMemoryRouter(routes, { initialEntries: ['/entrar'] }) : createBrowserRouter(routes)

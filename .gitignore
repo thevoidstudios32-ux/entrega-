@@ -16,3 +16,4 @@ supabase/.branches
 
 # Netlify
 .netlify
+dist-preview
