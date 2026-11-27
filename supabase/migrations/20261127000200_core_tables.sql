@@ -167,6 +167,8 @@ create table public.packages (
   anonymized_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  foreign key (building_id, condominium_id)
+    references public.buildings (id, condominium_id) on delete restrict,
   -- A unidade precisa pertencer ao bloco E ao condomínio informados.
   foreign key (unit_id, building_id, condominium_id)
     references public.units (id, building_id, condominium_id) on delete restrict,
