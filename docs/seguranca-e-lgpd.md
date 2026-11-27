@@ -69,6 +69,12 @@ Todos esses cenários estão cobertos por `tests/db/*.test.ts`.
 - Supabase Auth com e-mail e senha; `enable_signup = false` (contas criadas
   pelo condomínio), senha mínima de 10 caracteres com letras e números,
   limites de taxa do Auth ativos.
+- **Bloqueio de conta no servidor** (Auth Hook *Password Verification Attempt*,
+  `public.hook_password_verification_attempt`): 5 senhas erradas em 15 minutos
+  bloqueiam a conta por 15 minutos, inclusive para a senha correta. Precisa ser
+  ativado em *Authentication → Hooks*.
+- **Convites** (`private.access_invites`): papéis só são concedidos quando o
+  e-mail convidado é **confirmado** no Supabase Auth.
 - Bloqueio local adicional de 1 minuto após 5 falhas no formulário (camada de UX).
 - Recuperação de senha sem revelar se o e-mail existe.
 - Nenhuma chave privada no frontend: apenas `VITE_SUPABASE_URL` e a chave pública.
