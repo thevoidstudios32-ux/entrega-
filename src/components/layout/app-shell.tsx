@@ -62,8 +62,10 @@ export function AppShell({ sections, areaLabel, homePath, headerAction, bottomNa
     <div className="flex min-h-dvh flex-col">
       <PreviewBanner />
       <div className="flex flex-1">
-        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 lg:block">
-          <SidebarContent sections={sections} areaLabel={areaLabel} homePath={homePath} />
+        <aside className="hidden w-64 shrink-0 bg-sidebar lg:block">
+          <div className="sticky top-0 h-dvh">
+            <SidebarContent sections={sections} areaLabel={areaLabel} homePath={homePath} />
+          </div>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">

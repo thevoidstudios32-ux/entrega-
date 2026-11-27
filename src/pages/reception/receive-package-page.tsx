@@ -367,7 +367,7 @@ export default function ReceivePackagePage() {
             </CardContent>
           </Card>
 
-          <div className="sticky bottom-4 flex flex-col gap-2">
+          <div className="sticky bottom-0 -mx-1 flex flex-col gap-2 rounded-t-xl bg-background/95 px-1 py-3 backdrop-blur">
             <Button type="submit" size="xl" disabled={formState.isSubmitting}>
               <PackagePlus /> {formState.isSubmitting ? 'Registrando…' : 'Confirmar recebimento'}
             </Button>
