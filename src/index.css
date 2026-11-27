@@ -1,0 +1,131 @@
+@import '@fontsource-variable/nunito';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * entregaí — Design tokens
+ * Paleta oficial: verde profundo #103C30, verde principal #167B54,
+ * amarelo #F6C744, creme #F6F2E8, branco #FFFFFF, grafite #252B29.
+ * Tokens semânticos seguem a convenção do shadcn/ui.
+ */
+:root {
+  --brand-deep: #103c30;
+  --brand-green: #167b54;
+  --brand-yellow: #f6c744;
+  --brand-cream: #f6f2e8;
+  --brand-white: #ffffff;
+  --brand-graphite: #252b29;
+
+  --background: #faf8f3;
+  --foreground: #252b29;
+  --card: #ffffff;
+  --card-foreground: #252b29;
+  --popover: #ffffff;
+  --popover-foreground: #252b29;
+  --primary: #167b54;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f2e8;
+  --secondary-foreground: #103c30;
+  --muted: #f1ede2;
+  --muted-foreground: #5f6a66;
+  --accent: #f6c744;
+  --accent-foreground: #252b29;
+  --destructive: #c2410c;
+  --destructive-foreground: #ffffff;
+  --success: #167b54;
+  --warning: #b7791f;
+  --info: #1d6fa5;
+  --border: #e5e0d3;
+  --input: #ddd7c8;
+  --ring: #167b54;
+  --radius: 0.75rem;
+
+  --sidebar: #103c30;
+  --sidebar-foreground: #e7efe9;
+  --sidebar-muted: #9fb8ad;
+  --sidebar-accent: #17503f;
+  --sidebar-border: #1b4a3c;
+  --sidebar-highlight: #f6c744;
+}
+
+.dark {
+  --background: #0d1a16;
+  --foreground: #eef2ef;
+  --card: #13241e;
+  --card-foreground: #eef2ef;
+  --popover: #13241e;
+  --popover-foreground: #eef2ef;
+  --primary: #2ba373;
+  --primary-foreground: #0b1f18;
+  --secondary: #1b3029;
+  --secondary-foreground: #eef2ef;
+  --muted: #1b3029;
+  --muted-foreground: #a3b5ad;
+  --accent: #f6c744;
+  --accent-foreground: #252b29;
+  --border: #24392f;
+  --input: #2c4439;
+  --ring: #2ba373;
+}
+
+@theme inline {
+  --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-green: var(--brand-green);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-graphite: var(--brand-graphite);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-highlight: var(--sidebar-highlight);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'tnum' 0;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
