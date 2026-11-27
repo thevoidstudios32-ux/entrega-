@@ -2,8 +2,9 @@
 
 ## Configurações pendentes (dependem de você)
 
-- [ ] Criar/conectar um projeto Supabase e preencher `.env.local`.
-- [ ] Aplicar migrations (`supabase db push`) e criar o primeiro SUPERADMIN.
+- [x] Projeto Supabase `entregai` criado (ref `qpwpwglhcgdqqutbhrsf`, região sa-east-1) com as 10 migrations aplicadas.
+- [ ] Criar o primeiro usuário e torná-lo SUPERADMIN.
+- [ ] Desativar cadastro público e ajustar senha mínima no painel de Auth.
 - [ ] Definir domínio e URLs de redirecionamento de senha.
 - [ ] (Opcional) Provedor de e-mail (Resend) + domínio remetente verificado.
 - [ ] `ENTREGAI_CRON_SECRET` e agendamentos (e-mail e retenção).
