@@ -70,9 +70,9 @@ export default function LoginPage() {
           <Alert variant="warning">
             <ShieldCheck />
             <div>
-              <AlertTitle>Supabase não configurado</AlertTitle>
+              <AlertTitle>Modo prévia ativo</AlertTitle>
               <AlertDescription>
-                Você pode explorar a interface no <strong>modo prévia</strong>, com dados fictícios e sem salvar nada.
+                Explore a interface com <strong>dados fictícios</strong>, sem conexão com o banco e sem salvar nada.
               </AlertDescription>
             </div>
           </Alert>

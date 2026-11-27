@@ -15,7 +15,8 @@
     "db:types": "supabase gen types typescript --local > src/types/database.generated.ts",
     "brand:build": "node scripts/build-brand.mjs",
     "functions:check": "cd supabase/functions && npx -y deno@2 check send-notifications/index.ts run-retention/index.ts",
-    "check": "npm run lint && npm run typecheck && npm run test:all && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test:all && npm run build",
+    "dev:preview": "VITE_PREVIEW_MODE=true vite"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",
@@ -37,6 +38,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@fontsource/nunito": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

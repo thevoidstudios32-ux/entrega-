@@ -192,7 +192,7 @@ export function createSupabaseApi(sb: TypedSupabaseClient): EntregaiApi {
       const rows = check(
         await sb
           .from('memberships')
-          .select('id, user_id, role, status, profile:profiles(full_name, email)')
+          .select('id, user_id, role, status, profile:profiles!memberships_user_id_fkey(full_name, email)')
           .eq('condominium_id', condominiumId)
           .in('role', ['ADMIN', 'RECEPTIONIST'])
           .overrideTypes<

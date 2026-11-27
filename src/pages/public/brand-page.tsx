@@ -3,6 +3,9 @@ import { ArrowLeft, Download } from 'lucide-react'
 import { BrandSymbol, Logo } from '@/components/brand/logo'
 import { Card } from '@/components/ui/card'
 import appIcon from '@/assets/brand/entregai-app-icon.svg'
+import appIconYellow from '@/assets/brand/entregai-app-icon-yellow.svg'
+import tagline from '@/assets/brand/entregai-logo-tagline.svg'
+import taglineDark from '@/assets/brand/entregai-logo-tagline-dark.svg'
 import horizontal from '@/assets/brand/entregai-logo-horizontal.svg'
 import horizontalDark from '@/assets/brand/entregai-logo-horizontal-dark.svg'
 import horizontalMono from '@/assets/brand/entregai-logo-horizontal-mono.svg'
@@ -27,7 +30,10 @@ const FILES = [
   { label: 'Símbolo', href: symbol, file: 'entregai-symbol.svg' },
   { label: 'Símbolo · fundo escuro', href: symbolDark, file: 'entregai-symbol-dark.svg' },
   { label: 'Símbolo · monocromático', href: symbolMono, file: 'entregai-symbol-mono.svg' },
+  { label: 'Logo com slogan', href: tagline, file: 'entregai-logo-tagline.svg' },
+  { label: 'Logo com slogan · fundo escuro', href: taglineDark, file: 'entregai-logo-tagline-dark.svg' },
   { label: 'Ícone de aplicativo', href: appIcon, file: 'entregai-app-icon.svg' },
+  { label: 'Ícone de aplicativo · amarelo', href: appIconYellow, file: 'entregai-app-icon-yellow.svg' },
   { label: 'Favicon', href: favicon, file: 'favicon.svg' },
 ]
 
@@ -49,8 +55,8 @@ export default function BrandPage() {
         </Link>
         <h1 className="text-3xl font-extrabold tracking-tight text-brand-deep">Identidade visual</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          O símbolo do <strong>entregaí</strong> representa o <em>ponto de chegada</em>: um marcador de localização com uma caixa geométrica
-          integrada e uma órbita amarela que indica circulação e chegada. A escrita da marca é sempre em minúsculas: <strong>entregaí</strong>.
+          O símbolo do <strong>entregaí</strong> representa o <em>ponto de chegada</em>: um marcador de localização vazado com uma caixa
+          isométrica no centro e um anel amarelo em órbita, que indica circulação e chegada. A escrita da marca é sempre em minúsculas: <strong>entregaí</strong>.
         </p>
 
         <h2 className="mt-10 mb-4 text-lg font-extrabold">Versões</h2>
@@ -60,7 +66,9 @@ export default function BrandPage() {
           <Tile label="Horizontal · monocromático"><Logo tone="mono" className="h-14 w-auto text-brand-graphite" /></Tile>
           <Tile label="Símbolo · fundo claro"><BrandSymbol className="size-24" /></Tile>
           <Tile label="Símbolo · fundo escuro" dark><BrandSymbol tone="dark" className="size-24" /></Tile>
+          <Tile label="Com slogan · fundo escuro" dark><Logo tone="dark" tagline className="h-16 w-auto" /></Tile>
           <Tile label="Ícone de aplicativo"><img src={appIcon} alt="Ícone do aplicativo entregaí" className="size-24" /></Tile>
+          <Tile label="Ícone de aplicativo · amarelo"><img src={appIconYellow} alt="Ícone amarelo do aplicativo entregaí" className="size-24" /></Tile>
         </div>
 
         <h2 className="mt-10 mb-4 text-lg font-extrabold">Tamanhos reduzidos</h2>
@@ -89,9 +97,11 @@ export default function BrandPage() {
 
         <h2 className="mt-10 mb-4 text-lg font-extrabold">Tipografia</h2>
         <Card className="p-6">
-          <p className="text-sm text-muted-foreground">Nunito (variável, licença SIL OFL) — arredondada, legível e amigável.</p>
+          <p className="text-sm text-muted-foreground">
+            Marca: Poppins ExtraBold Italic (wordmark) e Poppins SemiBold (slogan), convertidas em contornos. Interface: Nunito (arredondada e legível).
+          </p>
           <p className="mt-3 text-4xl font-extrabold text-brand-deep">Chegou. Organizou. Retirou.</p>
-          <p className="mt-2 text-base">Texto corrido em Nunito Regular para interfaces operacionais.</p>
+          <p className="mt-2 text-base">Texto corrido em Nunito para interfaces operacionais.</p>
         </Card>
 
         <h2 className="mt-10 mb-4 text-lg font-extrabold">Arquivos SVG editáveis</h2>

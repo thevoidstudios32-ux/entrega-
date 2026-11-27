@@ -1,9 +1,13 @@
 # Identidade visual
 
-**Conceito:** o *ponto de chegada* — marcador de localização com uma caixa
-geométrica integrada e uma órbita amarela (arco + ponto) indicando circulação
-e chegada. Escrita sempre em minúsculas: **entregaí**, com o acento do "í" em
-amarelo.
+**Conceito (v2):** o *ponto de chegada* — marcador de localização vazado, com
+uma caixa isométrica no centro e um anel amarelo em órbita que passa por trás e
+pela frente do marcador. Escrita sempre em minúsculas, em itálico pesado:
+**entregaí**, com o "í" em amarelo. Slogan: *Chegou. Organizou. Retirou.*
+
+A referência aprovada é o mockup `docs/brand/referencia-mockup.png` (imagem
+gerada, **não** é arquivo-fonte). Os arquivos oficiais são os SVGs abaixo,
+redesenhados em vetor a partir dela.
 
 ## Arquivos (`src/assets/brand/`, SVG editáveis)
 
@@ -13,13 +17,15 @@ amarelo.
 | `entregai-logo-horizontal-dark.svg` | fundo escuro |
 | `entregai-logo-horizontal-mono.svg` / `-mono-white.svg` | monocromático |
 | `entregai-symbol.svg` / `-dark.svg` / `-mono.svg` / `-mono-white.svg` | símbolo isolado |
-| `entregai-app-icon.svg` | ícone de aplicativo (512, cantos arredondados) |
+| `entregai-logo-tagline.svg` / `-tagline-dark.svg` | assinatura com slogan |
+| `entregai-app-icon.svg` | ícone de aplicativo (verde) |
+| `entregai-app-icon-yellow.svg` | ícone de aplicativo (amarelo) |
 | `favicon.svg` | favicon (também em `public/`) |
 
 PNGs para manifest/iOS: `public/icon-192.png`, `icon-512.png`, `apple-touch-icon.png`.
 
 Os SVGs são gerados por `scripts/build-brand.mjs` (geometria em grade 64×64 e
-contornos da fonte Nunito ExtraBold — SIL OFL). Para ajustar, edite o script e
+contornos da fonte Poppins ExtraBold Italic / SemiBold — SIL OFL). Para ajustar, edite o script e
 rode `npm run brand:build`. A página `/marca` mostra todas as versões.
 
 ## Paleta
@@ -35,4 +41,5 @@ rode `npm run brand:build`. A página `/marca` mostra todas as versões.
 
 ## Tipografia
 
-Nunito (variável), arredondada e legível. Títulos em ExtraBold (800).
+- Marca: Poppins ExtraBold Italic (wordmark) e SemiBold (slogan), em contornos.
+- Interface: Nunito (variável), arredondada e legível.

@@ -10,7 +10,7 @@ export function AuthLayout({ title, description, children }: { title: string; de
       <PreviewBanner />
       <div className="grid flex-1 lg:grid-cols-[1.05fr_1fr]">
         <aside className="relative hidden overflow-hidden bg-sidebar p-12 text-sidebar-foreground lg:flex lg:flex-col lg:justify-between">
-          <Logo tone="dark" className="h-11 w-auto self-start" />
+          <Logo tone="dark" tagline className="h-14 w-auto self-start" />
           <div className="relative z-10 max-w-md">
             <p className="text-4xl font-extrabold leading-tight text-white">
               Chegou.<br />Organizou.<br />

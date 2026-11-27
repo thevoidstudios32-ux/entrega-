@@ -264,7 +264,7 @@ type Table<R, I, U, Relationships extends Rel[] = []> = {
 type Auto = 'id' | 'created_at' | 'updated_at'
 
 export type Database = {
-  __InternalSupabase: { PostgrestVersion: '12' }
+  __InternalSupabase: { PostgrestVersion: '17.1' }
   public: {
     Tables: {
       condominiums: Table<
@@ -282,6 +282,7 @@ export type Database = {
         Optional<MembershipRow, Auto | 'status' | 'created_by'>,
         Partial<Pick<MembershipRow, 'role' | 'status'>>,
         [
+          { foreignKeyName: 'memberships_created_by_fkey'; columns: ['created_by']; isOneToOne: false; referencedRelation: 'profiles'; referencedColumns: ['id'] },
           { foreignKeyName: 'memberships_user_id_fkey'; columns: ['user_id']; isOneToOne: false; referencedRelation: 'profiles'; referencedColumns: ['id'] },
           { foreignKeyName: 'memberships_condominium_id_fkey'; columns: ['condominium_id']; isOneToOne: false; referencedRelation: 'condominiums'; referencedColumns: ['id'] },
         ]

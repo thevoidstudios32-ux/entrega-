@@ -1,5 +1,12 @@
 # Configuração
 
+## 0. Projeto de produção (já criado)
+
+- Projeto `entregai`, ref `qpwpwglhcgdqqutbhrsf`, região `sa-east-1`, migrations aplicadas.
+- O frontend já aponta para ele (valores públicos em `src/lib/env.ts`); não é preciso `.env`.
+- `npm run dev:preview` abre a interface com dados fictícios, sem banco.
+- Hospedagem SPA: `vercel.json` e `public/_redirects` reescrevem rotas para `index.html`.
+
 ## 1. Desenvolvimento local com Supabase CLI (requer Docker)
 
 ```bash
